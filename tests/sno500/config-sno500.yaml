@@ -1,0 +1,52 @@
+cluster:
+  domain: ran.eric.bos2.lab
+  name: sno500
+  platform: intel
+  profile: ran
+
+host:
+  interface: ens3
+  hostname: sno500-master0.sno500.ran.eric.bos2.lab
+  mac: de:ad:be:e5:03:01
+  ipv4:
+    enabled: true
+    ip: 192.168.14.21
+    dns:
+      - 192.168.14.30
+    gateway: 192.168.14.1
+    prefix: 24
+    machine_network_cidr: 192.168.14.0/24
+  disk: /dev/vda
+
+bmc:
+  address: http://192.168.14.30:9001
+  username: admin
+  password: password
+  kvm_uuid: de00de00-e5e5-0003-0001-deadbee50301
+  bypass_proxy: true
+
+iso:
+  address: http://192.168.14.30/iso/sno500.iso
+
+node_tunings:
+  workload_partitioning:
+    enabled: true
+  performance_profile:
+    spec:
+      net:
+        userLevelNetworking: true
+      cpu:
+        isolated: 2-31,34-63
+        reserved: 0-1,32-33
+
+# KVM guests use virtio NICs/disks, so hardware-specific operators are disabled
+# for this simulation. Enable them only on real RAN hardware.
+operators:
+  ptp:
+    enabled: false
+  sriov:
+    enabled: false
+  fec:
+    enabled: false
+  lvm:
+    enabled: false

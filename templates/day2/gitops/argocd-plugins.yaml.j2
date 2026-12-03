@@ -1,3 +1,22 @@
+{%- set y = environ("OCP_Y_VERSION") -%}
+{%- set ztp_images = {
+  "4.18": "registry.redhat.io/openshift4/ztp-site-generate-rhel8:v4.18",
+  "4.20": "registry.redhat.io/openshift4/ztp-site-generate-rhel8:v4.20.0-1",
+  "4.21": "registry.redhat.io/openshift4/ztp-site-generate-rhel8:v4.21.0-1",
+  "4.22": "registry.redhat.io/openshift4/ztp-site-generate-rhel8:v4.22.0-1",
+  "5.0": "registry.redhat.io/openshift5/ztp-site-generate-rhel9:v5.0.0"
+} -%}
+{%- set acm = environ("ACM_VERSION") or "" -%}
+{%- set pg_images = {
+  "2.9": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel8:v2.9",
+  "2.10": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.10",
+  "2.11": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.11",
+  "2.16": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.16",
+  "2.17": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.17",
+  "5.0": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v5.0"
+} -%}
+{%- set ztp_image = ztp_site_generate_image | default(ztp_images[y] | default(ztp_images["4.22"])) -%}
+{%- set pg_image = policy_generator_image | default(pg_images[acm] | default(pg_images["2.11"])) -%}
 apiVersion: argoproj.io/v1beta1
 kind: ArgoCD
 metadata:
@@ -96,14 +115,14 @@ spec:
       - name: kustomize
         mountPath: "/.config"
       terminationMessagePolicy: File
-      image: registry.redhat.io/openshift4/ztp-site-generate-rhel8:v4.18
+      image: {{ ztp_image }}
     - args:
       - -c
       - mkdir -p /.config/kustomize/plugin/policy.open-cluster-management.io/v1/policygenerator
         && cp /policy-generator/PolicyGenerator-not-fips-compliant /.config/kustomize/plugin/policy.open-cluster-management.io/v1/policygenerator/PolicyGenerator
       command:
       - /bin/bash
-      image: registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.11
+      image: {{ pg_image }}
       imagePullPolicy: Always
       name: policy-generator-install
       resources: {}

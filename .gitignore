@@ -28,3 +28,7 @@ extra-manifests/day2/*/*.yaml.j2
 *.out.*
 private-test
 *.tar.gz
+
+# Local-only test configs contain deploy keys / lab credentials
+tests/acm5/
+.DS_Store

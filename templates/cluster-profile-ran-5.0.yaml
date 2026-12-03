@@ -146,15 +146,14 @@ operators:
     #Do not lock version in preGA
     #version: sriov-network-operator.v5.0.0-202507211933
 
+  # sriov-fec is not shipped in the 5.0 GA catalog; FEC support is provided by sriov-network-operator.
   fec:
-    enabled: true
-    #Do not lock version in preGA
+    enabled: false
     #version: sriov-fec.v2.11.1
 
   cluster-logging:
     enabled: true
-    channel: stable-6.6
-    #Do not lock version in preGA
+    channel: stable-6.7
     #version: cluster-logging.v6.2.4
 
   lca:
@@ -198,25 +197,9 @@ catalog_sources:
   create_marketplace_ns: true
   update_operator_hub: false
   create_default_catalog_sources: true
-  # OCP 5.0 is preGA: redhat-operators is provided by the prega index, certified-operators comes from the 4.22 index
-  # Pin the prega image to a dated tag (e.g. v5.0-<timestamp>) for reproducible deployments
-  # Once 5.0 is GA, replace defaults/customs with: defaults: [redhat-operators, certified-operators] and drop container_registry
-  defaults: []
-  customs:
-    - name: prega
-      display: Red Hat Operators OCP_Y_RELEASE PreGA
-      image: quay.io/prega/prega-operator-index:vOCP_Y_RELEASE
-      publisher: Red Hat
-      provide: redhat-operators
-    - name: certified-operators
-      display: Certified Operators
-      image: registry.redhat.io/redhat/certified-operator-index:v4.22
-      publisher: Red Hat
-
-container_registry:
-  # prega IDMS; prega-5.0.yaml is a copy of prega-4.22.yaml until regenerated from the 5.0 prega index
-  idms:
-    - templates/day1/idms/prega-OCP_Y_RELEASE.yaml
+  defaults:
+    - redhat-operators
+    - certified-operators
 
 readiness:
   default: true

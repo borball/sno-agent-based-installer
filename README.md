@@ -13,7 +13,7 @@ The SNO Agent-Based Installer is a comprehensive toolkit for deploying and manag
 
 **Version 2.x** introduces a redesigned configuration system with deployment profiles to simplify configuration management and improve maintainability.
 
-> **Note**: This repository requires OpenShift 4.14 or later (tested up to 4.22; 5.0 preGA). For multi-node deployments, see the sister repository: [Multiple Nodes OpenShift](https://github.com/borball/mno-with-abi)
+> **Note**: This repository requires OpenShift 4.14 or later (tested up to 5.0). For multi-node deployments, see the sister repository: [Multiple Nodes OpenShift](https://github.com/borball/mno-with-abi)
 
 ## 🆕 What's New in Version 2.x
 
@@ -136,7 +136,7 @@ sno-agent-based-installer/
 ## 📋 Prerequisites
 
 ### System Requirements
-- OpenShift 4.14 or later (tested up to 4.22; 5.0 preGA)
+- OpenShift 4.14 or later (tested up to 5.0)
 - Linux system with internet access (x86_64 or ARM64/AArch64)
 - BMC/Redfish access to target hardware
 - HTTP server for ISO hosting
