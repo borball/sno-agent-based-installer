@@ -279,16 +279,18 @@ fi
 OC='oc --kubeconfig='$cluster_workspace'/auth/kubeconfig'
 
 # Detect the installed ACM version (e.g. 2.17, 5.0) for version-specific
-# GitOps plugin images. ACM is optional: leave ACM_VERSION empty when absent.
-acm_csv_json=$($OC get csv -n open-cluster-management -o json 2>/dev/null || true)
-acm_csv_version=$(printf '%s' "$acm_csv_json" \
-  | jq -r '[.items[] | select(.metadata.name|startswith("advanced-cluster-management.v")) | .spec.version] | .[0] // empty' 2>/dev/null || true)
-if [[ -n "$acm_csv_version" ]]; then
-  export ACM_VERSION=$(echo "$acm_csv_version" | cut -d. -f1-2)
-  debug "ACM version: ${ACM_VERSION}"
-else
-  export ACM_VERSION=""
-  debug "ACM version: not installed (optional)"
+# GitOps plugin images. Only hub-profile deployments need this; ACM is optional.
+export ACM_VERSION=""
+if [[ "$(yq -r '.cluster.profile // ""' "$config_file")" == "hub" ]]; then
+  acm_csv_json=$($OC get csv -n open-cluster-management -o json 2>/dev/null || true)
+  acm_csv_version=$(printf '%s' "$acm_csv_json" \
+    | jq -r '[.items[] | select(.metadata.name|startswith("advanced-cluster-management.v")) | .spec.version] | .[0] // empty' 2>/dev/null || true)
+  if [[ -n "$acm_csv_version" ]]; then
+    export ACM_VERSION=$(echo "$acm_csv_version" | cut -d. -f1-2)
+    debug "ACM version: ${ACM_VERSION}"
+  else
+    debug "ACM version: not installed (optional)"
+  fi
 fi
 
 cluster_info(){
