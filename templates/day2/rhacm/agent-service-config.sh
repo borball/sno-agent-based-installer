@@ -2,6 +2,11 @@
 
 basedir="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 
+# day2 invokes scripts as: <script> <config-file> <kubeconfig>
+if [ -n "${2:-}" ]; then
+  export KUBECONFIG="$2"
+fi
+
 # Function to wait for CRD to exist and be established
 wait_for_crd() {
     local crd_name="$1"

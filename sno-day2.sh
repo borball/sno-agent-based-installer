@@ -277,6 +277,8 @@ else
 fi
 
 OC='oc --kubeconfig='$cluster_workspace'/auth/kubeconfig'
+# Make bare `oc` calls in operator scripts use the target cluster.
+export KUBECONFIG="$cluster_workspace/auth/kubeconfig"
 
 # Detect the installed ACM version (e.g. 2.17, 5.0) for version-specific
 # GitOps plugin images. Only hub-profile deployments need this; ACM is optional.
