@@ -279,11 +279,17 @@ fi
 OC='oc --kubeconfig='$cluster_workspace'/auth/kubeconfig'
 
 # Detect the installed ACM version (e.g. 2.17, 5.0) for version-specific
-# GitOps plugin images in templates/day2/gitops/argocd-plugins.yaml.j2.
-acm_csv_version=$($OC get csv -n open-cluster-management -o json 2>/dev/null \
-  | jq -r '[.items[] | select(.metadata.name|startswith("advanced-cluster-management.v")) | .spec.version] | .[0] // empty' 2>/dev/null)
-export ACM_VERSION=$(echo "$acm_csv_version" | cut -d. -f1-2)
-debug "ACM version: ${ACM_VERSION:-unknown}"
+# GitOps plugin images. ACM is optional: leave ACM_VERSION empty when absent.
+acm_csv_json=$($OC get csv -n open-cluster-management -o json 2>/dev/null || true)
+acm_csv_version=$(printf '%s' "$acm_csv_json" \
+  | jq -r '[.items[] | select(.metadata.name|startswith("advanced-cluster-management.v")) | .spec.version] | .[0] // empty' 2>/dev/null || true)
+if [[ -n "$acm_csv_version" ]]; then
+  export ACM_VERSION=$(echo "$acm_csv_version" | cut -d. -f1-2)
+  debug "ACM version: ${ACM_VERSION}"
+else
+  export ACM_VERSION=""
+  debug "ACM version: not installed (optional)"
+fi
 
 cluster_info(){
   $OC get clusterversion
