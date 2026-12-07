@@ -1,0 +1,7 @@
+# https://intel.github.io/intel-device-plugins-for-kubernetes/cmd/operator/README.html
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: intel-device-plugins-operator
+  labels:
+    openshift.io/cluster-monitoring: "true"

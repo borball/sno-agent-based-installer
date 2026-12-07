@@ -80,3 +80,7 @@ operators:
     name: amq-streams-console
     desc: AMQ Streams Console Operator
     enabled: false
+  intel-device-plugins:
+    name: intel-device-plugins-operator
+    desc: Intel Device Plugins Operator
+    enabled: false

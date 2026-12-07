@@ -33,6 +33,7 @@ OPERATOR_LIST=(
   "kubernetes-nmstate-operator"
   "ptp-operator"
   "sriov-fec"
+  "intel-device-plugins-operator"
   "metallb-operator"
   "cluster-logging")
 
