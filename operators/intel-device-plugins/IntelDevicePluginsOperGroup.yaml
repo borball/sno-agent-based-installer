@@ -1,0 +1,8 @@
+# The operator bundle only supports the AllNamespaces install mode,
+# so the OperatorGroup must not set targetNamespaces.
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: intel-device-plugins-operator
+  namespace: intel-device-plugins-operator
+spec: {}

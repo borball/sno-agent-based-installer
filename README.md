@@ -100,6 +100,7 @@ sno-agent-based-installer/
 │   ├── fec/                  # Intel FEC (Forward Error Correction)
 │   ├── gitops/               # Red Hat OpenShift GitOps
 │   ├── gpu/                  # NVIDIA GPU Operator
+│   ├── intel-device-plugins/ # Intel Device Plugins Operator
 │   ├── kubevirt-hyperconverged/ # OpenShift Virtualization
 │   ├── lca/                  # Lifecycle Agent
 │   ├── local-storage/        # Local Storage Operator
